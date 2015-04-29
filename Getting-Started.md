@@ -40,6 +40,6 @@ To run tests with the Eg-AT test runner we use the `egatest` command. Go ahead a
 egatest -c config.json
 ````
 
-And you should see browser windows begin to pop up as the tests run. When the tests complete you can find a folder with an .html report of the results in the `test_results` directory. 
+And you should see browser windows begin to pop up as the tests run. When the tests complete you can find a folder with an html report of the results in the `test_results` directory. 
 
 Congratulations! You've just executed your first tests with Eg-AT. 
