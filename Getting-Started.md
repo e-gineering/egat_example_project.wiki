@@ -29,3 +29,17 @@ The Django app is a very simple order management system. It has a few basic mode
     `python manage.py runserver`
 
 1. And poke around the website at <http://localhost:8000/admin>. The username is "admin" and the password is also "admin". The payment processing page is at <http://localhost:8000/order_manager>
+
+# Running the tests
+
+We have a suite of tests already built for the Django application. The rest of this wiki will look at these in more detail, but let's go ahead and run the test suite first. 
+
+To run tests with the Eg-AT test runner we use the `egatest` command. Go ahead and change into the `egat_example_project/tests` directory and run the following command:
+
+````
+egatest -c config.json
+````
+
+And you should see browser windows begin to pop up as the tests run. When the tests complete you can find a folder with an .html report of the results in the `test_results` directory. 
+
+Congratulations! You've just executed your first tests with Eg-AT. 
