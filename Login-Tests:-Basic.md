@@ -24,3 +24,12 @@ test_login.TestLogin.testLoginAction Success
 test_login.TestLogin.testLogoutAction Success
 test_login.TestLogin.testLoggedOut Success
 ```
+
+We can see that the Eg-AT test runner read the configuration file, dynamically loaded the `test_login` module, found our TestLogin class, ran the tests on it, and printed the results to the command line. It also saw our 'configuration' dictionary and loaded it up for our TestLogin class, so that when we called `self.configuration['base_url']` our base_url was waiting for us. 
+
+To summarize: Any time you use a configuration file and define the 'configuration' key in that file Eg-AT will add your configuration dictionary to every TestSet subclass. So whenever you are executing tests you have access to all of your parameters in `self.configuration`. Every set of tests should make it easy to change the test parameters without changing code. You could have written it in yourself, but Eg-AT has done it for you.
+
+## Failing Tests
+
+## Conclusion
+You've seen the basics of running tests with Eg-AT, but to explain some of the more advanced concepts going on in the TestLogin class, see the [[Login Tests: Advanced]] page.
