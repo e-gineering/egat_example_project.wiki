@@ -5,6 +5,10 @@ In this particular case we are using our `setup` and `teardown` methods to boot 
 
 Our `setup` method contains a few more interesting pieces. We can see that it too has a decorator, and in the first line of the method body we are accessing the test environment. You can read about SharedResource decorators and test environments in the sections below.
 
+## Multithreading
+
 ## Shared Resources
 
 ## Environments
+
+## Test Output
