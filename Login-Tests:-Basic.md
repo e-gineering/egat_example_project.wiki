@@ -18,7 +18,7 @@ We have access to `self.browser` because of some setup we did in our `setup` met
 Go ahead and open up 'tests/simple_login_config.json'. This is an Eg-AT configuration file. In it you can specify everything the test runner needs to know to run your tests. There is a 'tests' array with a list of tests to run, and a 'configuration' dictionary. We can run our tests by executing the command `egatest -c basic_login_config.json` from the tests/ directory. Go ahead and try it. 
 
 You should see output like this in your console:
-```
+```python
 test_login.TestLogin.testOpenLoginPage Success
 test_login.TestLogin.testLoginAction Success
 test_login.TestLogin.testLogoutAction Success
