@@ -12,3 +12,5 @@ Our `setup` method contains a few more interesting pieces. We can see that it to
 ## Environments
 
 ## Test Output
+
+## Selenium Debugging
