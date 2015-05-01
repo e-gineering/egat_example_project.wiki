@@ -39,7 +39,15 @@ In the case of our TestLogin class, we have subclassed SharedResource in a class
 Open up test_customers.py. You will see that its `setup` method is also decorated with `BrowserStartupResource.decorator`. In fact all the tests that use Selenium to start up the browser will be decorated with this, to ensure that running any of these tests concurrently will not cause the error we saw earlier. If you want, you can execute the test suite again and see this in action. Run `egatest -c suite.json` and you will see multiple browsers open up, but not all simultaneously. 
 
 ## Environments
+Eg-AT makes it fairly easy to set global "environment variables" using the configuration dictionary. But in modern day webapps we have the universal issue of browser compatibility. Testing a webapp in one browser is simply not enough. With Eg-AT we could easily create multiple configuration files, one for each browser, and run them separately. Eg-AT makes this a little bit easier however, by allowing the tester to define multiple sets of environment variables in *one* configuration file. 
+
+This is done through the 'environments' key in the configuration file. The 'environments' key points to a list of dictionaries, where each dictionary is it's own set of environment variables. Open up the egat_example_project/tests/advanced_login_config.json configuration file to see an example. 
+
+The 'environments' list works alongside the 'configuration' dictionary to create two sets of environment variables that you can use in your tests, a local environment and global environment. As we have already seen, the global environment is accessible to each test in `self.configuration`. Likewise, a test can access its local environment using `self.environment`. In this case we are using the local environment to specify which browser the tests should be executed in. Obviously the local environment can be used for any purpose, not just executing front-end webapp tests in multiple browsers.
+
+In TestLogin's `setup` method, we are calling out to the `browser_helper` module to instantiate our browser based on the 'browser' key in the `self.environment` dictionary. Feel free to look at that code in the egat_example_project/tests/test_helpers/browser_helper.py file. Looking at our configuration file again, we have defined two environments: one where `"browser" = "Firefox"` and one where `"browser" = "Chrome"`. When we run tests using this configuration file every test will be executed twice, once in the Firefox environment and once in the Chrome environment. If we had 5 environments defined then the tests would be executed 5 times. If we left the `-t` option out, or set `-t 1`, our tests would still run in one thread, one after the other. But in this case we are executing our tests in two threads, and the test runner will run in the two environments simultaneously. Go ahead and see for yourself (`egatest -c advanced_login_config.json`).
 
 ## Test Output
+
 
 ## Selenium Debugging
