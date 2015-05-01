@@ -1,4 +1,4 @@
-The most basic set of tests are in a file called test_login.py in the 'tests' directory. This is a simple set of tests to make sure that we can log into the webapp. Let's walk through some of the basic Eg-AT is providing in this test.
+The most basic set of tests are in a file called test_login.py in the 'egat_example_project/tests' directory. This is a simple set of tests to make sure that we can log into the webapp. Let's walk through some of the basic features Eg-AT is providing in this test.
 
 ## Sequential Test Set
 The file contains a single Python class that subclasses the SequentialTestSet class from the `egat.testset` class. By subclassing SequentialTestSet we are telling the Eg-AT test runner that this class contains tests that should be run sequentially (as opposed to in a random order). By default, all methods whose names start with the substring 'test' will be run as tests. 
