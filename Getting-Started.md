@@ -42,4 +42,4 @@ egatest -c suite.json
 
 And you should see browser windows begin to pop up as the tests run. When the tests complete you can find a folder with an html report of the results in the `test_results` directory. 
 
-Congratulations! You've just executed your first tests with Eg-AT. 
+Congratulations! You've just executed your first tests with Eg-AT. Head to the [[Login Tests: Basic]] page to see some of the basic features of Eg-AT demoed in a set of authentication tests.
