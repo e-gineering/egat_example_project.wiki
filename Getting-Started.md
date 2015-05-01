@@ -16,7 +16,7 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 
     `pip install -r requirements.txt`
 
-1. This project uses [Selenium](http://docs.seleniumhq.org) to drive the functional tests. You have already installed the Python API for Selenium, but you will also need [Firefox](http://firefox.com) and [Chrome](https://www.google.com/chrome/) installed on your system. In addition, Chrome needs a component named `chromedriver` to interface with Chrome. You can find installation instructions for `chromedriver` [here](https://sites.google.com/a/chromium.org/chromedriver/).
+1. This project uses [Selenium](http://docs.seleniumhq.org) to drive the functional tests. You have already installed the Python API for Selenium with pip, but you will also need [Firefox](http://firefox.com) and [Chrome](https://www.google.com/chrome/) installed on your system. In addition, Chrome needs a component named `chromedriver` to interface with Chrome. You can find installation instructions for `chromedriver` [here](https://sites.google.com/a/chromium.org/chromedriver/).
 
 # Running the webserver
 
