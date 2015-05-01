@@ -37,7 +37,7 @@ We have a suite of tests already built for the Django application. The rest of t
 To run tests with the Eg-AT test runner we use the `egatest` command. Go ahead and change into the `egat_example_project/tests` directory and run the following command:
 
 ````
-egatest -c config.json
+egatest -c suite.json
 ````
 
 And you should see browser windows begin to pop up as the tests run. When the tests complete you can find a folder with an html report of the results in the `test_results` directory. 
