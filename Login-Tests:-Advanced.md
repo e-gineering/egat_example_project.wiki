@@ -1,3 +1,5 @@
+The [[Login Tests: Basic]] page introduced some the of the easier Eg-AT concepts found in the tests/test_login.py module. In this section we will delve into some of more difficult and powerful concepts like parallelizing your tests, running them in multiple environments, and customizing their output.
+
 ## Setup and Teardown
 If we look at the methods on the TestLogin class the first two that we see are the `setup` and `teardown` methods. These are special methods that will be recognized by the test runner and run before and after our tests are executed. Because this is a SequentialTestSet the test runner will call `setup` once, then run all of the test methods sequentially, and then call `teardown`. If we were using the UnorderedTestSet, `setup` and `teardown` would be called before and after every test method. 
 
