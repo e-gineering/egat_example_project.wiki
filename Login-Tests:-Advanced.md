@@ -8,8 +8,35 @@ In this particular case we are using our `setup` and `teardown` methods to boot 
 Our `setup` method contains a few more interesting pieces. We can see that it too has a decorator, and in the first line of the method body we are accessing the test environment. You can read about SharedResource decorators and test environments in the sections below.
 
 ## Multithreading
+Executing tests in parallel is one of the primary design considerations for Eg-AT. The longer a test suite takes to run the less useful it becomes. Eg-AT seeks to help the test writer easily write thread-safe tests to reduce test execution time by leaps and bounds. 
+
+Telling Eg-AT to run tests in multiple threads is pretty easy. Just pass the `-t` flag with the number of threads you wish to use to the `egatest` command. For example, to run the login tests in three threads you would execute `egatest -t 3 test_login`. Now, because TestLogin is a SequentialTestSet, running in three threads will not give us any speed boost, because each test method in TestLogin has to wait for the previous method to finish before executing.
 
 ## Shared Resources
+One of the hardest parts of thread-safe programming is making sure that access to shared memory is controlled, so that memory is not being read in one thread and written to simultaneously in another. Similarly when writing tests there are often various resources that multiple tests need to use but not all of them can use a given resource at the same time. In a perfect testing environment every test should be executed in a completely sterile environment and should not be sharing any resources with other tests, but often resource or time limitations create dependencies that make the environment less than perfect.
+
+One good example of this is found in the LoginTest class. Selenium works by booting up a full instance of a web browser to simulate a real user. But booting up multiple instances of a web browser simultaneously can cause some web browsers to throw errors. It happens on various platforms and with various browsers, and the error message usually looks something like this:
+
+```
+Traceback (most recent call last):
+  File "/System/Library/Frameworks/Python.framework/Versions/2.7/lib/python2.7/threading.py", line 810, in __bootstrap_inner
+    self.run()
+  File "/Users/matt/dev/egat_example_project/env/lib/python2.7/site-packages/egat/test_runner_helpers.py", line 71, in run
+    self.run_tests_for_node(cur_node)
+  File "/Users/matt/dev/egat_example_project/env/lib/python2.7/site-packages/egat/auto_threaded_test_runner.py", line 225, in run_tests_for_node
+    instance.setup()
+  File "/Users/matt/dev/egat_example_project/tests/test_login.py", line 18, in setup
+    self.browser = browser_helper.get_browser(browser_type)
+  File "/Users/matt/dev/egat_example_project/tests/test_helpers/browser_helper.py", line 23, in get_browser
+    return webdriver.Chrome()
+[Some of the traceback has been removed]
+URLError: <urlopen error [Errno 61] Connection refused>
+```
+So how can we solve this? We want to run our tests in multiple threads but booting up multiple browsers at the same time is problematic. The answer is with Eg-AT's SharedResource class. The Selenium `webdriver` class, which represents the web browser, is a resource that many of our tests share. Specifically, the browser startup process is a resource that only one thread at a time can have access to. The SharedResource class represents exactly that: a resource that only one thread gets to use at a time. By telling the test runner which parts of which tests need to use this resource, it can make sure that only one thread at a time gets to use it.
+
+In the case of our TestLogin class, we have subclassed SharedResource in a class called BrowserStartupResource. You can take a look at it in the egat_example_project/test_helpers/browser_helper.py module. It is pretty simple, but now that we have created our own SharedResource we need to show the test runner which methods need it. We do this with the `SharedResource.decorator` method. If you look at the `setup` method on the TestLogin class, you will see that we have done exactly that. By decorating the `setup` method with the BrowserStartupResource have told the test runner that `setup` cannot be executed while any other threads are using the BrowserStartupResource. 
+
+Open up test_customers.py. You will see that its `setup` method is also decorated with `BrowserStartupResource.decorator`. In fact all the tests that use Selenium to start up the browser will be decorated with this, to ensure that running any of these tests concurrently will not cause the error we saw earlier. If you want, you can execute the test suite again and see this in action. Run `egatest -c suite.json` and you will see multiple browsers open up, but not all simultaneously. 
 
 ## Environments
 
