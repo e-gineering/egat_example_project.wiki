@@ -58,4 +58,4 @@ Now you might be wondering if Eg-AT and Selenium are bound a little too closely.
 ## Conclusion
 Looking at the TestLogin class, we can see how Eg-AT makes it easy to set up and tear-down resources, run our tests in multiple threads, multiple environments, and make pretty HTML reports that management will understand.
 
-If you'd like to see some more examples of tests using Eg-AT, check out the [[CRUD Tests]] and [[Payment Tests]] pages.
+If you'd like to see some more examples of tests using Eg-AT, check out the [[CRUD Tests]]. If you'd like to read about the test suite as a whole, go to [[The Test Suite]].
