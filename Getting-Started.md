@@ -6,7 +6,7 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 
     `git clone https://github.com/egineering-llc/egat_example_project.git && cd egat_example_project`
 
-1. Then we'll create a [virtualenv](https://virtualenv.pypa.io/en/latest/) to keep our Python packages separate from the system ones. This step is technically optional:
+1. Then we'll create a [virtualenv](https://virtualenv.pypa.io/en/latest/) to keep our Python packages separate from the system ones. This step is technically optional. Note: virtualenv sometimes has problems with spaces in paths on Windows. You can try installing the [pywin32 API](http://sourceforge.net/projects/pywin32/?source=typ_redirect) or removing the spaces.
 
     `virtualenv env`
 
