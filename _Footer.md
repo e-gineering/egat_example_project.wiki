@@ -1,1 +1,1 @@
-[[Wiki Home]] | [Eg-AT Documentation](https://github.com/egineering-llc/egat/wiki) | [E-gineering Website](http://www.e-gineering.com)
+[[Wiki Home]] | [E-gAT Documentation](https://github.com/egineering-llc/egat/wiki) | [E-gineering Website](http://www.e-gineering.com)
