@@ -10,7 +10,7 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 
     `virtualenv env`
 
-    `source /env/bin/activate`
+    `source env/bin/activate`
 
 1. Next we need to install the Python packages we depend on. This is done using [pip](https://pip.pypa.io/en/stable/)
 
