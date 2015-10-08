@@ -12,8 +12,10 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 
 NOTE: This step must be done every time a new command prompt is opened for execution on this project.
 
-    Linux Environment: `source env/bin/activate`
-    Windows Environment: 'env\Scripts\activate.bat'
+Linux Environment: 
+    `source env/bin/activate`
+Windows Environment: 
+    'env\Scripts\activate.bat'
 
 1. Next we need to install the Python packages we depend on. This is done using [pip](https://pip.pypa.io/en/stable/)
 
