@@ -18,7 +18,7 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 
     Windows Environment:
 
-        env\Scripts\activate.bat
+        env\Scripts\activate
 
 1. Next we need to install the Python packages we depend on. This is done using [pip](https://pip.pypa.io/en/stable/)
 
