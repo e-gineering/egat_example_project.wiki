@@ -22,7 +22,7 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 
 1. Next we need to install the Python packages we depend on. This is done using [pip](https://pip.pypa.io/en/stable/)
 
-    `pip install -r egat_example_project/requirements.txt`
+    `pip install -r requirements.txt`
 
 1. This project uses [Selenium](http://docs.seleniumhq.org) to drive the functional tests. You have already installed the Python API for Selenium with pip, but you will also need [Firefox](http://firefox.com) and [Chrome](https://www.google.com/chrome/) installed on your system. In addition, Chrome needs a component named `chromedriver` to interface with Chrome. You can find installation instructions for `chromedriver` [here](https://sites.google.com/a/chromium.org/chromedriver/).
 
