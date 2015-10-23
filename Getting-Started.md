@@ -16,7 +16,7 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 
         source env/bin/activate
 
-    Windows Environment:
+    Windows Environment (use elevated Windows CMD.exe console...issues seen when using Powershell):
 
         env\Scripts\activate
 
