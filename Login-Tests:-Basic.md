@@ -15,7 +15,7 @@ self.browser.get(self.configuration['base_url'] + "/admin/login/")
 ```
 We have access to `self.browser` because of some setup we did in our `setup` method, which we'll talk more about later. The `self.configuration` variable is what we want to focus on here. The E-gAT test runner will set a dictionary called `configuration` on every TestSet subclass it runs. This dictionary can contain strings, numbers, lists and even other dictionaries, and it is defined in a configuration file. In this case we are expecting that the 'base_url' key has been defined in the configuration file, and we are using it as the beginning of the url for the login page. 
 
-Go ahead and open up 'tests/basic_login_config.json'. This is an E-gAT configuration file. In it you can specify everything the test runner needs to know to run your tests. There is a 'tests' array with a list of tests to run, and a 'configuration' dictionary. We can run our tests by executing the command `egatest -c basic_login_config.json` from the tests/ directory. Go ahead and try it. 
+Go ahead and open up 'tests/test_configs/basic_login_config.json'. This is an E-gAT configuration file. In it you can specify everything the test runner needs to know to run your tests. There is a 'tests' array with a list of tests to run, and a 'configuration' dictionary. We can run our tests by executing the command `egatest -c test_configs/basic_login_config.json` from the tests/ directory. Go ahead and try it. 
 
 You should see output like this in your console:
 ```python
