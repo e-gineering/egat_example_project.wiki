@@ -18,7 +18,7 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 
     Windows Environment (use elevated Windows CMD.exe console...issues seen when using Powershell):
 
-        env\Scripts\activate
+        env\Scripts\activate.bat
 
 1. Next we need to install the Python packages we depend on. This is done using [pip](https://pip.pypa.io/en/stable/)
 
@@ -45,7 +45,7 @@ We have a suite of tests already built for the Django application. The rest of t
 To run tests with the Eg-AT test runner we use the `egatest` command. Go ahead and change into the `egat_example_project/tests` directory and run the following command:
 
 ````
-egatest -c suite.json
+egatest -c test_configs\suite.json
 ````
 
 And you should see browser windows begin to pop up as the tests run. When the tests complete you can find a folder with an html report of the results in the `test_results` directory. 
