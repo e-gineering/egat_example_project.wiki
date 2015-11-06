@@ -50,8 +50,46 @@ egatest -c test_configs\suite.json
 
 And you should see browser windows begin to pop up as the tests run. When the tests complete you can find a folder with an html report of the results in the `test_results` directory. 
 
+Congratulations! You've just executed your first tests with Eg-AT. Head to the [[Login Tests - Basic]] page to see some of the basic features of Eg-AT demoed in a set of authentication tests.
 # Running the tests in PyCharm
 
+Download [PyCharm](https://www.jetbrains.com/pycharm/download/), and create a new project in PyCharm.
 [[images/CreateNewProject.png]]
 
-Congratulations! You've just executed your first tests with Eg-AT. Head to the [[Login Tests - Basic]] page to see some of the basic features of Eg-AT demoed in a set of authentication tests.
+Select the parent directory of the `egat_example_project` directory as the base directory.
+[[images/SelectProjectBaseDir.png]]
+
+[[images/AddLocalEnv.png]]
+
+Select the python.exe interpretor inside the virtual environment, "env", created in an earlier step:
+[[images/SelectInterpretor.png]]
+
+[[images/ClickCreate.png]]
+
+[[images/CreateFromExistingSources.png]]
+
+Create a new file in the `egat_example_project/env/Lib/site-packages/egat/` directory called `egatest` (with no extension):
+[[images/CreateScript.png]]
+
+[[images/NameScript.png]]
+
+Paste the following code into the new file:
+
+	import egat.scripts.egatest
+
+	if __name__ == "__main__":
+    	egat.scripts.egatest.run()
+
+[[images/PasteScriptCode.png]]
+
+[[images/EditConfigurations.png]]
+
+Click the "+" button to create a new Python configuration, fill in the configuration as follows, and click "OK".
+[[images/AddConfigInfo.png]]
+
+Click the button below or (SHIFT + F10) to run the tests.
+[[images/RunTestSuite.png]]
+
+You will see instances of Firefox and Chrome begin to popup as the tests begin to run. 
+When the tests finish running, you will see the message "Process finished with exit code 0", and the results of the run will appear in the `test_results` folder as seen below.  Open `results.html` in a browser to see the results of the run.
+[[images/TestResults.png]]
