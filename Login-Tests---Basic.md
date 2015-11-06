@@ -7,7 +7,7 @@ The file contains a single Python class that subclasses the SequentialTestSet cl
 We also see a decorator on top of the TestLogin class. This decorator adds TestLogin to an "execution group." Execution groups are useful when you want to tell the test runner "If one of these tests fail, don't bother running the rest." This makes sense for our login test because if, for example, we aren't able to login because of a bug, we have no need to run the logout tests because we know they will fail. In this case our time savings because of the execution group won't be huge, but if we had some long-running tests it would definitely benefit us to make sure we used execution groups wherever possible. We can see that the name of this execution group is "cms.order_manager.tests.test_login.TestLogin". If we decorated other methods or classes with the execution group decorator and this same string, those methods would be added to this execution group.
 
 ## Configuration
-Skip past the `setup` and `teardown` methods - you can read more about those on the [[Login Tests: Advanced]] page - and look at the first test method, `testOpenLoginPage`. In this method we are going to open the login page and make sure we see what we should: a text box for a username, a text box for a password, and a submit button. 
+Skip past the `setup` and `teardown` methods - you can read more about those on the [[Login Tests - Advanced]] page - and look at the first test method, `testOpenLoginPage`. In this method we are going to open the login page and make sure we see what we should: a text box for a username, a text box for a password, and a submit button. 
 
 The first step is to tell Selenium to open up the login page in our browser.
 ```
@@ -50,4 +50,4 @@ test_login.TestLogin.testLoggedOut Skipped
 So we can see that our testOpenLoginPage failed because the 'base_url' key wasn't defined in the self.configuration dictionary. E-gAT has printed out the traceback for the error, and then skipped running the rest of our tests because they were in the same execution group. 
 
 ## Conclusion
-You've seen the basics of running tests with E-gAT: TestSet subclasses, execution groups, and the configuration file, but to explain some of the more advanced concepts going on in the TestLogin class, see the [[Login Tests: Advanced]] page.
+You've seen the basics of running tests with E-gAT: TestSet subclasses, execution groups, and the configuration file, but to explain some of the more advanced concepts going on in the TestLogin class, see the [[Login Tests - Advanced]] page.
