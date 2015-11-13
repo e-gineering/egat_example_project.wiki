@@ -1,6 +1,6 @@
 While E-gAT is perfectly capable of being run entirely via command line, some may be interested in using E-gAT in the comfort of an IDE.  If that is the case for you, you have come to the right place. 
 
-# Running the tests in PyCharm (optional)
+## Running the tests in PyCharm (optional)
 
 This is a tutorial about how to setup the E-gAT Example Project within a particular IDE, PyCharm, but this setup process should loosely lend itself to most any IDE.  
 **NOTE: Before beginning this tutorial, be sure to first go through the steps outlined on the [[Getting Started]] page.**
