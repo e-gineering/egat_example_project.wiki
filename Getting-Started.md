@@ -1,4 +1,4 @@
-This example project contains a [Django](https://www.djangoproject.com) website along with some tests that leverage Eg-AT. To begin, let's install dependencies, then get Django app running, and finally run the test suite.
+This example project contains a [Django](https://www.djangoproject.com) website along with some tests that leverage E-gAT. To begin, let's install dependencies, then get Django app running, and finally run the test suite.
 
 # Installation
 
@@ -42,7 +42,7 @@ The Django app is a very simple order management system. It has a few basic mode
 
 We have a suite of tests already built for the Django application. The rest of this wiki will look at these in more detail, but let's go ahead and run the test suite first. 
 
-To run tests with the Eg-AT test runner we use the `egatest` command. Go ahead and change into the `egat_example_project/tests` directory and run the following command:
+To run tests with the E-gAT test runner we use the `egatest` command. Go ahead and change into the `egat_example_project/tests` directory and run the following command:
 
 ````
 egatest -c test_configs\suite.json
@@ -50,46 +50,4 @@ egatest -c test_configs\suite.json
 
 And you should see browser windows begin to pop up as the tests run. When the tests complete you can find a folder with an html report of the results in the `test_results` directory. 
 
-Congratulations! You've just executed your first tests with Eg-AT. Head to the [[Login Tests - Basic]] page to see some of the basic features of Eg-AT demoed in a set of authentication tests.
-# Running the tests in PyCharm (optional)
-
-Download [PyCharm](https://www.jetbrains.com/pycharm/download/), and create a new project in PyCharm.
-[[images/CreateNewProject.png]]
-
-Select the parent directory of the `egat_example_project` directory as the base directory.
-[[images/SelectProjectBaseDir.png]]
-
-[[images/AddLocalEnv.png]]
-
-Select the python.exe interpretor inside the virtual environment, "env", created in an earlier step:
-[[images/SelectInterpretor.png]]
-
-[[images/ClickCreate.png]]
-
-[[images/CreateFromExistingSources.png]]
-
-Create a new file in the `egat_example_project/env/Lib/site-packages/egat/` directory called `egatest` (with no extension):
-[[images/CreateScript.png]]
-
-[[images/NameScript.png]]
-
-Paste the following code into the new file:
-
-	import egat.scripts.egatest
-
-	if __name__ == "__main__":
-    	egat.scripts.egatest.run()
-
-[[images/PasteScriptCode.png]]
-
-[[images/EditConfigurations.png]]
-
-Click the "+" button to create a new Python configuration, fill in the configuration as follows (modify the paths to point to the same items on your machine), and click "OK".
-[[images/AddConfigInfo.png]]
-
-Click the button below or (SHIFT + F10) to run the tests.
-[[images/RunTestSuite.png]]
-
-You will see instances of Firefox and Chrome begin to popup as the tests begin to run. 
-When the tests finish running, you will see the message "Process finished with exit code 0", and the results of the run will appear in the `test_results` folder as seen below.  Open `results.html` in a browser to see the results of the run.
-[[images/TestResults.png]]
+Congratulations! You've just executed your first tests with E-gAT using the command line. Optionally, to operate E-gAT from the comfort of an IDE, check out the [[Setup in IDE]] page. Otherwise, head to the [[Login Tests - Basic]] page to see some of the basic features of E-gAT demoed in a set of authentication tests.
