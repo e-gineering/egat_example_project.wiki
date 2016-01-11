@@ -6,3 +6,4 @@ Table of Contents
 4. [[Login Tests - Advanced]]
 5. [[CRUD Tests]]
 6. [[The Test Suite]]
+7. [[BrowserStack Integration]]
