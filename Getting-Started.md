@@ -4,7 +4,9 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 
 1. First off, clone the project:
 
-    `git clone https://github.com/egineering-llc/egat_example_project.git && cd egat_example_project`
+```
+    git clone https://github.com/egineering-llc/egat_example_project.git && cd egat_example_project
+```
 
 1. Then we'll create a [virtualenv](https://virtualenv.pypa.io/en/latest/) to keep our Python packages separate from the system ones. For a reference on using pip and virtualenv, see [here](http://www.dabapps.com/blog/introduction-to-pip-and-virtualenv-python/). This step is technically optional. Note: virtualenv sometimes has problems with spaces in paths on Windows. You can try installing the [pywin32 API](http://sourceforge.net/projects/pywin32/?source=typ_redirect) or removing the spaces.
 
