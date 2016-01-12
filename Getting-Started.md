@@ -32,9 +32,10 @@ The Django app is a very simple order management system. It has a few basic mode
 
 1. We can go ahead and fire up the webserver:
 
-    `cd cms`
-
-    `python manage.py runserver`
+```    
+    cd cms
+    python manage.py runserver
+```
 
 1. And poke around the website at <http://localhost:8000/admin>. The username is "admin" and the password is also "admin". The payment processing page is at <http://localhost:8000/order_manager>
 
