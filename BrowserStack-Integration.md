@@ -4,19 +4,21 @@ BrowserStack can provide you with a remote WebDriver.  The primary benefit is th
  
 Within the egat_example_project, we are getting a reference to our WebDriver in the **browser_helper.get_browser()** function.  We are passing this function an environment dictionary that was built from the specifications in our JSON config file.
 
-`    if environment.get('browser_location', '') == "browserstack":`
-        `desired_cap = {'browserstack.local': True,`
-                       `'os': environment.get('os', ''),`
-                       `'os_version': environment.get('os_version', ''),`
-                       `'browser': environment.get('browser', ''),`
-                       `'browser_version': environment.get('browser_version', '')`
-        `}`
+``` Python
+    if environment.get('browser_location', '') == "browserstack":
+        desired_cap = {'browserstack.local': True,
+                       'os': environment.get('os', ''),
+                       'os_version': environment.get('os_version', ''),
+                       'browser': environment.get('browser', ''),
+                       'browser_version': environment.get('browser_version', '')
+        }
  
-        `return webdriver.Remote(`
-            `command_executor="http://" + environment.get('userName', '') + ":" + `
-                                `environment.get('key', '') + "@hub.browserstack.com:80/wd/hub",`
-                                `desired_capabilities=desired_cap)`
-        `...`
+        return webdriver.Remote(
+            command_executor="http://" + environment.get('userName', '') + ":" + 
+                  environment.get('key', '') + "@hub.browserstack.com:80/wd/hub",
+                  desired_capabilities=desired_cap)
+        ...
+```
 
 Notice we are pulling the BrowserStack username and key from our JSON config as well.  Associating the username/key with each browser feels a little redundant, but it allows you to use multiple BrowserStack accounts.
  
