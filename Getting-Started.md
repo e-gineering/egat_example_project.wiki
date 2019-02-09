@@ -3,7 +3,8 @@ This example project contains a [Django](https://www.djangoproject.com) website 
 # Quick Version / Just the Facts:
 1. In one terminal, clone the repo and set up the project:
 ```
-git clone https://github.com/egineering-llc/egat_example_project.git && cd egat_example_project
+git clone https://github.com/egineering-llc/egat_example_project.git
+cd egat_example_project
 virtualenv env
 source env/bin/activate
 pip install -r requirements.txt
