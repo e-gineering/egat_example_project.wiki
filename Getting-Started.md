@@ -1,5 +1,27 @@
 This example project contains a [Django](https://www.djangoproject.com) website along with some tests that leverage E-gAT. To begin, let's install dependencies, then get Django app running, and finally run the test suite.
 
+# Quick Version / Just the Facts:
+1. In one terminal, clone the repo and set up the project:
+```
+git clone https://github.com/egineering-llc/egat_example_project.git && cd egat_example_project
+virtualenv env
+source env/bin/activate
+pip install -r requirements.txt
+```
+
+2. Then in a separate terminal, start the test web app:
+```
+cd cms
+python manage.py runserver
+```
+
+3. Then back in the original terminal, run the test suite:
+```
+cd tests
+egatest -c test_configs\suite.json
+```
+
+
 # Installation
 
 1. First off, clone the project:
