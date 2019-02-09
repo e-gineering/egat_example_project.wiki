@@ -23,15 +23,16 @@ egatest -c test_configs\suite.json
 ```
 
 
+# Longer Version:
 # Installation
 
 1. First off, clone the project:
 
 ```
-    git clone https://github.com/egineering-llc/egat_example_project.git && cd egat_example_project
+git clone https://github.com/egineering-llc/egat_example_project.git && cd egat_example_project
 ```
 
-1. Then we'll create a [virtualenv](https://virtualenv.pypa.io/en/latest/) to keep our Python packages separate from the system ones. For a reference on using pip and virtualenv, see [here](http://www.dabapps.com/blog/introduction-to-pip-and-virtualenv-python/). This step is technically optional. Note: virtualenv sometimes has problems with spaces in paths on Windows. You can try installing the [pywin32 API](http://sourceforge.net/projects/pywin32/?source=typ_redirect) or removing the spaces.
+2. Then we'll create a [virtualenv](https://virtualenv.pypa.io/en/latest/) to keep our Python packages separate from the system ones. For a reference on using pip and virtualenv, see [here](http://www.dabapps.com/blog/introduction-to-pip-and-virtualenv-python/). This step is technically optional. Note: virtualenv sometimes has problems with spaces in paths on Windows. You can try installing the [pywin32 API](http://sourceforge.net/projects/pywin32/?source=typ_redirect) or removing the spaces.
 
     `virtualenv env`
 
@@ -45,11 +46,11 @@ egatest -c test_configs\suite.json
 
         env\Scripts\activate.bat
 
-1. Next we need to install the Python packages we depend on. This is done using [pip](https://pip.pypa.io/en/stable/)
+3. Next we need to install the Python packages we depend on. This is done using [pip](https://pip.pypa.io/en/stable/)
 
     `pip install -r requirements.txt`
 
-1. This project uses [Selenium](http://docs.seleniumhq.org) to drive the functional tests. You have already installed the Python API for Selenium with pip, but you will also need [Firefox](http://firefox.com) and [Chrome](https://www.google.com/chrome/) installed on your system. In addition, Chrome needs a component named `chromedriver` to interface with Chrome. You can find installation instructions for `chromedriver` [here](https://sites.google.com/a/chromium.org/chromedriver/).
+4. This project uses [Selenium](http://docs.seleniumhq.org) to drive the functional tests. You have already installed the Python API for Selenium with pip, but you will also need [Firefox](http://firefox.com) and [Chrome](https://www.google.com/chrome/) installed on your system. In addition, Chrome needs a component named `chromedriver` to interface with Chrome. You can find installation instructions for `chromedriver` [here](https://sites.google.com/a/chromium.org/chromedriver/).
 
 # Running the webserver
 
@@ -62,7 +63,7 @@ The Django app is a very simple order management system. It has a few basic mode
     python manage.py runserver
 ```
 
-1. And poke around the website at <http://localhost:8000/admin>. The username is "admin" and the password is also "admin". The payment processing page is at <http://localhost:8000/order_manager>
+2. And poke around the website at <http://localhost:8000/admin>. The username is "admin" and the password is also "admin". The payment processing page is at <http://localhost:8000/order_manager>
 
 # Running the tests
 
