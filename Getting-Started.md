@@ -1,7 +1,7 @@
 This example project contains a [Django](https://www.djangoproject.com) website along with some tests that leverage E-gAT. To begin, let's install dependencies, then get Django app running, and finally run the test suite.
 
 Pre-requisites:
-* E-g AT and the E-gAT Example Project use **Python 2.7.x**.
+* E-gAT and the E-gAT Example Project use **Python 2.7.x**.
 * You will also need to have [pip](https://pip.pypa.io/en/stable/installing/) and [virtualenv](https://virtualenv.pypa.io/en/stable/installation/) installed.
 
 # Quick Version / Just the Facts
