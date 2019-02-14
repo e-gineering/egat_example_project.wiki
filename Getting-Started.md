@@ -7,49 +7,56 @@ Pre-requisites:
 # Quick Version / Just the Facts
 
 1. In one terminal, clone the repo and set up the project:
-```
-git clone https://github.com/egineering-llc/egat_example_project.git
-cd egat_example_project
-virtualenv env # or virtualenv -p <path_to_python2> env
-source env/bin/activate
-pip install -r requirements.txt
-```
+    ```
+    git clone https://github.com/egineering-llc/egat_example_project.git
+    cd egat_example_project
+    virtualenv env # or virtualenv -p <path_to_python2> env
+    source env/bin/activate
+    pip install -r requirements.txt
+    ```
 
 2. Then in a separate terminal, start the test web app:
-```
-cd cms
-python manage.py runserver
-```
+    ```
+    cd cms
+    python manage.py runserver
+    ```
 
 3. Then back in the original terminal, run the test suite:
-```
-cd tests
-egatest -c test_configs\suite.json
-```
+    ```
+    cd tests
+    egatest -c test_configs\suite.json
+    ```
 
 
 # Longer Version
 ## Installation
 
 1. First off, clone the project:
-
-```
-git clone https://github.com/egineering-llc/egat_example_project.git && cd egat_example_project
-```
+    ```
+    git clone https://github.com/egineering-llc/egat_example_project.git && cd egat_example_project
+    ```
 
 2. Then we'll create a [virtualenv](https://virtualenv.pypa.io/en/latest/) to keep our Python packages separate from the system ones. For a reference on using pip and virtualenv, see [here](http://www.dabapps.com/blog/introduction-to-pip-and-virtualenv-python/). This step is technically optional. Note: virtualenv sometimes has problems with spaces in paths on Windows. You can try installing the [pywin32 API](http://sourceforge.net/projects/pywin32/?source=typ_redirect) or removing the spaces.
+    ```
+    virtualenv env
+    ```
 
-    `virtualenv env` or `virtualenv -p <path_to_python2> env` if you need to specify Python version 2.x
+    Or, if you have multiple versions of Python installed in your main environment, you need to specify the executable for Python 2.x:
+    ```
+    virtualenv -p <path_to_python2> env
+    ```
 
     NOTE: The following step must be done every time a new command prompt is opened for execution on this project.
 
     Linux Environment:
+    ```
+    source env/bin/activate
+    ```
 
-        source env/bin/activate
-
-    Windows Environment (use elevated Windows CMD.exe console...issues seen when using Powershell):
-
-        env\Scripts\activate.bat
+    or, Windows Environment (use elevated Windows CMD.exe console...issues seen when using Powershell):
+    ```
+    env\Scripts\activate.bat
+    ```
 
 3. Next we need to install the Python packages we depend on. This is done using [pip](https://pip.pypa.io/en/stable/)
 
@@ -63,10 +70,10 @@ The Django app is a very simple order management system. It has a few basic mode
 
 1. We can go ahead and fire up the webserver:
 
-```    
+    ```
     cd cms
     python manage.py runserver
-```
+    ```
 
 2. And poke around the website at <http://localhost:8000/admin>. The username is "admin" and the password is also "admin". The payment processing page is at <http://localhost:8000/order_manager>
 
