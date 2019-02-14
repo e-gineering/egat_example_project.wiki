@@ -10,7 +10,7 @@ Pre-requisites:
 ```
 git clone https://github.com/egineering-llc/egat_example_project.git
 cd egat_example_project
-virtualenv env
+virtualenv env # or virtualenv -p <path_to_python2> env
 source env/bin/activate
 pip install -r requirements.txt
 ```
